@@ -1,0 +1,17 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push this repo to GitHub, then on Render: New + -> Blueprint -> pick the repo.
+# Render reads this file and provisions the service; set GROQ_API_KEY when prompted.
+services:
+  - type: web
+    name: travel-mapper
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # 1 worker keeps memory low on the 512MB free instance; threads handle
+    # concurrent streaming requests. --timeout 120 covers a cold extraction run.
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: GROQ_API_KEY
+        sync: false   # secret — entered in the Render dashboard, never committed

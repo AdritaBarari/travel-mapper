@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Blog Mapper</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div id="drag-handle" title="Drag to move panel">
+      <span class="grip">⋮⋮</span>
+      <h1>🗺️ Travel Blog Mapper</h1>
+    </div>
+    <p class="hint">Paste a travel blog link. We extract the places, plot them in
+      order, and show driving times between stops.</p>
+
+    <form id="plan-form">
+      <input
+        type="url"
+        id="url"
+        placeholder="https://example.com/10-days-in-italy"
+        required
+      />
+      <button type="submit" id="submit-btn">Map it</button>
+    </form>
+
+    <div id="status"></div>
+    <div id="results"></div>
+  </aside>
+
+  <main id="map"></main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
